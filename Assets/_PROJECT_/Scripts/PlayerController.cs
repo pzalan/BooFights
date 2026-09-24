@@ -21,11 +21,14 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 _movement;
     private Vector2 _dashDirection;
+    private Vector2 _shootDirection;
 
     // shooting 
     public GameObject _bulletPrefab;
     public Transform _shootPoint;
     public float _bulletVelo = 10f;
+    [SerializeField] private float _fireRate = 0.2f;  // will be a cooldown between shots 
+    private float _nextFireTime = 0f;           
 
 
     void Awake()
@@ -40,11 +43,14 @@ public class PlayerController : MonoBehaviour
     private void OnEnable(){
         _moveAction.Enable();
         _dashAction.Enable();
+        _attackAction.Enable();
     }
 
     private void OnDisable(){
         _moveAction.Disable();
         _dashAction.Disable();
+        _attackAction.Disable();
+
     }
 
     void Update()
@@ -62,8 +68,10 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(Dash());
         }
 
-        if(_attackAction.WasPressedThisFrame()){
+
+        if(_attackAction.IsPressed() && Time.time >= _nextFireTime){
             Shoot();
+            _nextFireTime = Time.time + _fireRate; // resets cooldown timer 
         }
     }
 
@@ -87,8 +95,26 @@ public class PlayerController : MonoBehaviour
     }
 
     public void Shoot(){
-        GameObject tempBullet = Instantiate(_bulletPrefab, _shootPoint.position, _shootPoint.rotation);
-        tempBullet.GetComponent<Rigidbody2D>().linearVelocity = _shootPoint.up * _bulletVelo;
+        Vector2 currentFireDirection;
+
+        if (_movement != Vector2.zero) // if player is moving, will shoot in movement direction 
+        {
+            currentFireDirection = _movement.normalized;
+        }else{
+            currentFireDirection = _dashDirection;
+        }
+
+        if (currentFireDirection == Vector2.zero) // if nothing is happening just shoot up , might do nothing 
+        {
+            currentFireDirection = Vector2.up;
+        }
+
+        float angle = Mathf.Atan2(currentFireDirection.y, currentFireDirection.x) * Mathf.Rad2Deg - 90f;
+        Quaternion bulletRotation = Quaternion.Euler(0f, 0f, angle);
+
+        GameObject tempBullet = Instantiate(_bulletPrefab, _shootPoint.position, bulletRotation);
+        tempBullet.GetComponent<Rigidbody2D>().linearVelocity = tempBullet.transform.up * _bulletVelo;
+        
         Destroy(tempBullet, 7f);
     }
 }
