@@ -17,9 +17,15 @@ public class PlayerController : MonoBehaviour
 
     private InputAction _moveAction;
     private InputAction _dashAction;
+    private InputAction _attackAction;
 
     private Vector2 _movement;
     private Vector2 _dashDirection;
+
+    // shooting 
+    public GameObject _bulletPrefab;
+    public Transform _shootPoint;
+    public float _bulletVelo = 10f;
 
 
     void Awake()
@@ -28,6 +34,7 @@ public class PlayerController : MonoBehaviour
 
         _moveAction = InputSystem.actions.FindAction("Move");
         _dashAction = InputSystem.actions.FindAction("Dash");
+        _attackAction = InputSystem.actions.FindAction("Attack");
     }
 
     private void OnEnable(){
@@ -54,6 +61,10 @@ public class PlayerController : MonoBehaviour
         if(_dashAction.WasPressedThisFrame()){
             StartCoroutine(Dash());
         }
+
+        if(_attackAction.WasPressedThisFrame()){
+            Shoot();
+        }
     }
 
     private void FixedUpdate(){
@@ -73,5 +84,11 @@ public class PlayerController : MonoBehaviour
         _playerRigidbody.linearVelocity = Vector2.zero;
 
         _isDashing = false;
+    }
+
+    public void Shoot(){
+        GameObject tempBullet = Instantiate(_bulletPrefab, _shootPoint.position, _shootPoint.rotation);
+        tempBullet.GetComponent<Rigidbody2D>().linearVelocity = _shootPoint.up * _bulletVelo;
+        Destroy(tempBullet, 7f);
     }
 }
