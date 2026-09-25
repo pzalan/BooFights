@@ -540,7 +540,7 @@ GameObject:
   - component: {fileID: 992414450}
   - component: {fileID: 992414449}
   - component: {fileID: 992414448}
-  - component: {fileID: 992414447}
+  - component: {fileID: 992414452}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -548,19 +548,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &992414447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 992414446}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0481b3c61b2c94d3c9530aa3372a0238, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  _moveSpeed: 4
 --- !u!70 &992414448
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -624,7 +611,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!212 &992414450
 SpriteRenderer:
   serializedVersion: 3
@@ -700,6 +687,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &992414452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992414446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0481b3c61b2c94d3c9530aa3372a0238, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  _moveSpeed: 2.5
 --- !u!1 &1646123708
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,6 +713,7 @@ GameObject:
   - component: {fileID: 1646123710}
   - component: {fileID: 1646123709}
   - component: {fileID: 1646123713}
+  - component: {fileID: 1646123714}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -887,6 +888,20 @@ MonoBehaviour:
   _bulletPrefab: {fileID: 8340257008275374678, guid: b00adde77b6244533b039da7b7ba2b8d, type: 3}
   _shootPoint: {fileID: 715786392}
   _bulletVelo: 10
+  _fireRate: 0.2
+--- !u!114 &1646123714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646123708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fd44b3e42b840249179b778388ac2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  _playerMaxHealth: 3
 --- !u!1 &1732996358
 GameObject:
   m_ObjectHideFlags: 0

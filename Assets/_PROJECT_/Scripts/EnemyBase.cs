@@ -4,17 +4,15 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public float _moveSpeed;
+    [SerializeField] private float _moveSpeed;
     Rigidbody2D _rigidBody;
     Transform target; 
     Vector2 moveDirection;
 
-    private void Awake(){
-        _rigidBody = GetComponent<Rigidbody2D>();
-    }   
-
     void Start(){
         target = GameObject.FindGameObjectWithTag("Player").transform;
+        _rigidBody = GetComponent<Rigidbody2D>();
+
     }
 
     void Update()
