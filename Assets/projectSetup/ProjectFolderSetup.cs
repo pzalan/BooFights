@@ -3,10 +3,14 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
+
+
 public static class ProjectFolderSetup
 {
-    // Menu item in Unity Editor
+    #if UNITY_EDITOR
     [MenuItem("Tools/Project Setup/Create Default Folders")]
+#endif
+
     public static void CreateDefaultFolders()
     {
         try
