@@ -5,28 +5,52 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private float _moveSpeed;
-    Rigidbody2D _rigidBody;
-    Transform target; 
-    Vector2 moveDirection;
+    [SerializeField] private float _maxHealth = 5f; //default enemy health
+
+
+    private Rigidbody2D _rigidBody;
+    private Transform _target; 
+    private Vector2 _moveDirection;
+    private float _currentHealth; 
+    private EnemyManager _manager; 
 
     void Start(){
-        target = GameObject.FindGameObjectWithTag("Player").transform;
         _rigidBody = GetComponent<Rigidbody2D>();
+        _currentHealth = _maxHealth;
 
+    }
+
+    public void Initialize(Transform playerTarget, EnemyManager managerRef){
+        _target = playerTarget;
+        _manager = managerRef; 
     }
 
     void Update()
     {
-        if(target){
-            Vector3 direction = (target.position - transform.position).normalized;
-            moveDirection = direction; 
+        if(_target != null){
+            _moveDirection = (_target.position - transform.position).normalized;
         }
     }
     
     private void FixedUpdate(){
-        if(target){
-            _rigidBody.linearVelocity = new Vector2(moveDirection.x, moveDirection.y) * _moveSpeed;
+        if(_target != null){
+            _rigidBody.linearVelocity = _moveDirection * _moveSpeed;
         }
+    }
+
+    public void EnemyTakeDamage(float damageAmount){
+        _currentHealth -= damageAmount;
+
+        if(_currentHealth <= 0){
+            Die();
+        }
+    }
+
+    private void Die(){
+        if(_manager != null){
+            _manager.DestroyEnemy(gameObject); // will tell manager to remove from list 
+        }
+        Destroy(gameObject);
     }
     
 }
