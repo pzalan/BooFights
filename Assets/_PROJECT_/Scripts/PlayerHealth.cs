@@ -5,22 +5,26 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {   
-    [SerializeField] public int _playerMaxHealth = 3;
-    private int _currentPlayerHealth;
+    private PlayerStats _stats;
+    private float _currentPlayerHealth;
+
+    private void Awake(){
+        _stats = GetComponent<PlayerStats>();
+    }
 
     private void Start(){
-        _currentPlayerHealth = _playerMaxHealth; 
+        _currentPlayerHealth = _stats.MaxHealth; 
 
     } 
 
     private void OnCollisionEnter2D(Collision2D collision){
         Enemy enemy = collision.gameObject.GetComponent<Enemy>();
         if(enemy){
-            TakeDamage(1);
+            TakeDamage(1f);
         }
     }
     
-    private void TakeDamage(int damage){
+    private void TakeDamage(float damage){
         _currentPlayerHealth -= damage; 
         Debug.Log("Player got hit, health decreased by 1");
 
