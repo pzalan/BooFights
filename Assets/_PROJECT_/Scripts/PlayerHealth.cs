@@ -8,12 +8,18 @@ public class PlayerHealth : MonoBehaviour
     private PlayerStats _stats;
     private float _currentPlayerHealth;
 
+    [SerializeField] private HealthBar _healthBar;
+
     private void Awake(){
         _stats = GetComponent<PlayerStats>();
     }
 
     private void Start(){
         _currentPlayerHealth = _stats.MaxHealth; 
+
+        if(_healthBar != null){
+            _healthBar.SetMaxHealth(_stats.MaxHealth);
+        }
 
     } 
 
@@ -27,6 +33,10 @@ public class PlayerHealth : MonoBehaviour
     private void TakeDamage(float damage){
         _currentPlayerHealth -= damage; 
         Debug.Log("Player got hit, health decreased by 1");
+
+        if(_healthBar != null){
+            _healthBar.SetHealth(_currentPlayerHealth);
+        }
 
         if(_currentPlayerHealth <= 0){
             Debug.Log("Player has died");

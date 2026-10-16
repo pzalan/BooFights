@@ -17,6 +17,8 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private int _maxEnemiesOnScreen = 50; // this will limit how many enemies will be on screen so it won't lag
 
     private int _currentWave = 1;
+    public int CurrentWave => _currentWave;
+    
     private int _enemiesRemaining;
     private float _spawnTimer; 
     private float _currentSpawnRate;
@@ -29,6 +31,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _wavesText;
     [SerializeField] private TextMeshProUGUI _enemiesText;
     [SerializeField] private GameObject _slotMachineUIPanel;
+    
     
 
     void Start(){
@@ -76,6 +79,7 @@ public class EnemyManager : MonoBehaviour
 
         if(_slotMachineUIPanel != null){
             _slotMachineUIPanel.SetActive(true);
+            Time.timeScale = 0f;
         }else{
             StartNewWave();
         }

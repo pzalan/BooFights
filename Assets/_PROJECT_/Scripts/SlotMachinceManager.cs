@@ -21,13 +21,20 @@ public class SlotMachinceManager : MonoBehaviour
     [SerializeField] private GameObject slotMachinePanel;
 
     private void OnEnable(){
+        ResetSlotMachineUI();
+    }
+
+    private void ResetSlotMachineUI(){
         if(pushButton != null){
             pushButton.interactable = true;
         }
-
         if(nextWaveButton != null){
             nextWaveButton.gameObject.SetActive(false);
         }
+
+        if (reel1Image != null) reel1Image.sprite = null;
+        if (reel2Image != null) reel2Image.sprite = null;
+        if (reel3Image != null) reel3Image.sprite = null;
     }
 
     public void PushButton(){
@@ -68,6 +75,9 @@ public class SlotMachinceManager : MonoBehaviour
         if(enemyManager != null){
             enemyManager.StartNewWave();
         }
+
+        pushButton.interactable = false;
+
         slotMachinePanel.SetActive(false);
     }
 }

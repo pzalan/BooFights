@@ -7,6 +7,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _maxHealth = 5f; //default enemy health
 
+    [SerializeField] private float _healthScaleMultiplier = 1.2f;
+
+    [SerializeField] private float _speedIncreasePerWave = 0.15f;
+    [SerializeField] private float _maxPossibleSpeed = 4.5f;
+
 
     private Rigidbody2D _rigidBody;
     private Transform _target; 
@@ -16,13 +21,22 @@ public class Enemy : MonoBehaviour
 
     void Start(){
         _rigidBody = GetComponent<Rigidbody2D>();
-        _currentHealth = _maxHealth;
-
     }
 
     public void Initialize(Transform playerTarget, EnemyManager managerRef){
         _target = playerTarget;
         _manager = managerRef; 
+
+        float waveScaleFactor = Mathf.Pow(_healthScaleMultiplier, _manager.CurrentWave - 1); // this will scale the enemy hp depending on the wave
+        _maxHealth = _maxHealth * waveScaleFactor;
+        _currentHealth = _maxHealth;
+
+        float scaledSpeed = _moveSpeed + ((_manager.CurrentWave - 1) * _speedIncreasePerWave);
+        _moveSpeed = Mathf.Min(scaledSpeed, _maxPossibleSpeed);
+
+
+
+        Debug.Log($"Enemy Spawning, Scaled Enemy Health {_maxHealth}, and Speed {_moveSpeed}");
     }
 
     void Update()
