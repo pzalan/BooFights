@@ -1,16 +1,12 @@
+#if UNITY_EDITOR
 using System;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-
-
 public static class ProjectFolderSetup
 {
-    #if UNITY_EDITOR
     [MenuItem("Tools/Project Setup/Create Default Folders")]
-#endif
-
     public static void CreateDefaultFolders()
     {
         try
@@ -32,8 +28,7 @@ public static class ProjectFolderSetup
             if (!File.Exists(newMonobehaviourTemplatePath))
             {
                 string content =
-@"
-using System.Collections;
+@"using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -132,3 +127,4 @@ public class #SCRIPTNAME# : MonoBehaviour
         }
     }
 }
+#endif
