@@ -2,59 +2,73 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+
 
 public class PlayerController : MonoBehaviour
 {
-    //movement
-    [SerializeField] private float _speed; 
+    private PlayerStats _stats; 
 
     // dashing 
     [SerializeField] private float _dashSpeed;
     [SerializeField] private float _dashDuration;
+    [SerializeField] private float _dashCooldown = 1.5f;
+    private float _nextTimeDash = 0f;
 
     private Rigidbody2D _playerRigidbody;
     private bool _isDashing;
+    private bool _isReloading = false; 
 
     private InputAction _moveAction;
     private InputAction _dashAction;
     private InputAction _attackAction;
+    private InputAction _reloadAction;
 
     private Vector2 _movement;
     private Vector2 _dashDirection;
     private Vector2 _shootDirection;
+    
 
     // shooting 
     public GameObject _bulletPrefab;
     public Transform _shootPoint;
     public float _bulletVelo = 10f;
-    [SerializeField] private float _fireRate = 0.2f;  // will be a cooldown between shots 
-    private float _nextFireTime = 0f;           
+    private float _nextFireTime = 0f;   
 
+    private int _currentAmmo;
+    [SerializeField] private float _reloadDuration = 1.5f;
+    [SerializeField] private TextMeshProUGUI _ammoText;  
 
     void Awake()
     {
         _playerRigidbody = GetComponent<Rigidbody2D>();
+        _stats = GetComponent<PlayerStats>(); //will get the stats for the player
 
         _moveAction = InputSystem.actions.FindAction("Move");
         _dashAction = InputSystem.actions.FindAction("Dash");
         _attackAction = InputSystem.actions.FindAction("Attack");
+        _reloadAction = InputSystem.actions.FindAction("Reload");
     }
 
     private void OnEnable(){
         _moveAction.Enable();
         _dashAction.Enable();
         _attackAction.Enable();
+        _reloadAction.Enable();
     }
 
     private void OnDisable(){
         _moveAction.Disable();
         _dashAction.Disable();
         _attackAction.Disable();
+        _reloadAction.Disable();
 
     }
 
     void Update()
     {
+        MouseAiming();
+
         if(_isDashing){
             return;
         }
@@ -64,14 +78,20 @@ public class PlayerController : MonoBehaviour
             _dashDirection = _movement.normalized;
         }
 
-        if(_dashAction.WasPressedThisFrame()){
+        if(!_isReloading && _dashAction.WasPressedThisFrame() && Time.time >= _nextTimeDash){
+            _nextTimeDash = Time.time + _dashCooldown;
             StartCoroutine(Dash());
         }
 
+        if(_reloadAction.WasPressedThisFrame() && _currentAmmo < _stats.MaxAmmo){
+            StartCoroutine(Reload());
+            return;
+        }
 
         if(_attackAction.IsPressed() && Time.time >= _nextFireTime){
             Shoot();
-            _nextFireTime = Time.time + _fireRate; // resets cooldown timer 
+            _nextFireTime = Time.time + _stats.FireRate;
+
         }
     }
 
@@ -79,7 +99,7 @@ public class PlayerController : MonoBehaviour
         if(_isDashing){
             return;
         }
-        _playerRigidbody.linearVelocity = _movement * _speed;  // will move the player
+        _playerRigidbody.linearVelocity = _movement * _stats.MovementSpeed;  // will move the player
     }
 
     private IEnumerator Dash(){ // overrides normal movement for a bit then move in last input 
@@ -94,27 +114,53 @@ public class PlayerController : MonoBehaviour
         _isDashing = false;
     }
 
+    private void MouseAiming(){
+        Vector3 mouseScreenPos = Mouse.current.position.ReadValue();
+
+        mouseScreenPos.z = Mathf.Abs(Camera.main.transform.position.z);
+
+        Vector3 mouseWrldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
+
+        Vector2 lookDirection = new Vector2(mouseWrldPos.x - transform.position.x, mouseWrldPos.y - transform.position.y);
+
+        if(lookDirection != Vector2.zero){
+            float angle = Mathf.Atan2(lookDirection.y, lookDirection.x) * Mathf.Rad2Deg - 90f;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
+    }
     public void Shoot(){
-        Vector2 currentFireDirection;
-
-        if (_movement != Vector2.zero) // if player is moving, will shoot in movement direction 
-        {
-            currentFireDirection = _movement.normalized;
-        }else{
-            currentFireDirection = _dashDirection;
+        if(_currentAmmo <= 0){
+            StartCoroutine(Reload());
+            return;
         }
+        _currentAmmo--;
+        UpdateAmmo();
 
-        if (currentFireDirection == Vector2.zero) // if nothing is happening just shoot up , might do nothing 
-        {
-            currentFireDirection = Vector2.up;
-        }
-
-        float angle = Mathf.Atan2(currentFireDirection.y, currentFireDirection.x) * Mathf.Rad2Deg - 90f;
-        Quaternion bulletRotation = Quaternion.Euler(0f, 0f, angle);
-
-        GameObject tempBullet = Instantiate(_bulletPrefab, _shootPoint.position, bulletRotation);
+        GameObject tempBullet = Instantiate(_bulletPrefab, _shootPoint.position, transform.rotation);
         tempBullet.GetComponent<Rigidbody2D>().linearVelocity = tempBullet.transform.up * _bulletVelo;
+
+        Bullet bulletScript = tempBullet.GetComponent<Bullet>();
+        if(bulletScript != null){
+            bulletScript.SetDamage(_stats.Damage); // will update the damage of the bullets when the player gets a damage boost
+        }
         
         Destroy(tempBullet, 7f);
+    }
+
+    private IEnumerator Reload(){
+        _isReloading = true;
+
+        yield return new WaitForSeconds(_reloadDuration);
+
+        _currentAmmo = _stats.MaxAmmo;
+        _isReloading = false;
+
+        UpdateAmmo();
+    }
+
+    private void UpdateAmmo(){
+        if(_ammoText != null){
+            _ammoText.text = "Bullets: " + _currentAmmo;
+        }
     }
 }

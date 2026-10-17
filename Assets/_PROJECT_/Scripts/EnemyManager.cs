@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -16,11 +17,21 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private int _maxEnemiesOnScreen = 50; // this will limit how many enemies will be on screen so it won't lag
 
     private int _currentWave = 1;
+    public int CurrentWave => _currentWave;
+    
     private int _enemiesRemaining;
     private float _spawnTimer; 
     private float _currentSpawnRate;
 
+    private bool _isWaveActive = false;
+    private bool _enemyHasSpawnedThisWave = false;
+
     private List<GameObject> _enemiesAlive = new List<GameObject>(); // this will keep track of the enemies that are alive
+
+    [SerializeField] private TextMeshProUGUI _wavesText;
+    [SerializeField] private TextMeshProUGUI _enemiesText;
+    [SerializeField] private GameObject _slotMachineUIPanel;
+    
     
 
     void Start(){
@@ -29,6 +40,10 @@ public class EnemyManager : MonoBehaviour
 
     void Update()
     {
+        if(!_isWaveActive){
+            return;
+        }
+
         if(_enemiesRemaining > 0 && _enemiesAlive.Count < _maxEnemiesOnScreen){ // spawning logic for enemies
             _spawnTimer += Time.deltaTime;
 
@@ -37,13 +52,15 @@ public class EnemyManager : MonoBehaviour
                 _spawnTimer = 0f;
             }
         }
-        else if(_enemiesAlive.Count == 0 && _enemiesRemaining == 0){
-            _currentWave ++;
-            StartNewWave();
+        else if( _enemyHasSpawnedThisWave && _enemiesRemaining == 0 && _enemiesAlive.Count == 0 ){
+            EndCurrentWave();
         }
     }
 
-    void StartNewWave(){
+    public void StartNewWave(){
+        _isWaveActive = true;
+        _enemyHasSpawnedThisWave = false;
+
         // formula for the difficulty increase : base * (multipler to the power of current wave)
         _enemiesRemaining = Mathf.RoundToInt(_baseEnemyCount * Mathf.Pow(_difficultyMultipler, _currentWave));
 
@@ -51,10 +68,27 @@ public class EnemyManager : MonoBehaviour
         _spawnTimer = 0f;
 
         Debug.Log("Wave " + _currentWave + " started");
+        UpdateWaveUI();
+    }
+
+    void EndCurrentWave(){
+        _isWaveActive = false; 
+        _currentWave++;
+
+        Debug.Log("Wave Cleared! Triggering Slot Machine");
+
+        if(_slotMachineUIPanel != null){
+            _slotMachineUIPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }else{
+            StartNewWave();
+        }
     }
 
     void SpawnEnemy(){
         if(_spawnPoints.Length == 0) return;
+
+        _enemyHasSpawnedThisWave = true;
 
         Transform randomSpawn = _spawnPoints[Random.Range(0, _spawnPoints.Length)]; // will choose a random spawn point 
         GameObject newEnemy = Instantiate(_enemyPrefab, randomSpawn.position, Quaternion.identity);
@@ -65,10 +99,24 @@ public class EnemyManager : MonoBehaviour
 
         _enemiesAlive.Add(newEnemy);
         _enemiesRemaining--;
+
+        UpdateWaveUI();
     }
 
     public void DestroyEnemy(GameObject enemy){ // will call this before it gets destroyed
         _enemiesAlive.Remove(enemy);
+        UpdateWaveUI();
+    }
+
+    private void UpdateWaveUI(){
+        if(_wavesText != null){
+            _wavesText.text = "Wave: " + _currentWave;
+        }
+
+        if(_enemiesText != null){
+            int totalEnemiesLeft = _enemiesAlive.Count + _enemiesRemaining;
+            _enemiesText.text = "Enemies: " + totalEnemiesLeft;
+        }
     }
     
 }
