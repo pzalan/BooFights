@@ -42,5 +42,15 @@ public class PlayerHealth : MonoBehaviour
             Debug.Log("Player has died");
         }
     }
+
+    public void ResetHealthToMax(){
+        _currentPlayerHealth = _stats.MaxHealth;
+
+        if(_healthBar != null){
+            _healthBar.slider.maxValue = _stats.MaxHealth;
+            _healthBar.SetHealth(_currentPlayerHealth);
+        }
+        Debug.Log("Player health fully restored for new wave: " + _currentPlayerHealth);
+    }
     
 }

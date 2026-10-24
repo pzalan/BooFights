@@ -83,6 +83,11 @@ public class SlotMachine : MonoBehaviour
         if(reward == null) return;
 
         playerStats.AddFlatBonus(reward.statToModify, reward.valuePerSpin);
+
+        SlotMachinceManager managerUI = FindAnyObjectByType<SlotMachinceManager>();
+        if(managerUI != null){
+            managerUI.LogEarnedReward(reward);
+        }
         Debug.Log($" Stats rewarded: {reward.rewardName} Value: {reward.valuePerSpin} to {reward.statToModify}");
     }
 }

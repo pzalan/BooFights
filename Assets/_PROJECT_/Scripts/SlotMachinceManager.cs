@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+
 
 public class SlotMachinceManager : MonoBehaviour
 {
@@ -20,6 +22,11 @@ public class SlotMachinceManager : MonoBehaviour
 
     [SerializeField] private GameObject slotMachinePanel;
 
+    [SerializeField] private TextMeshProUGUI recapText;
+    private List<string> rewardsEarnedThisSpin = new List<string>();
+
+    [SerializeField] private GameObject slotReelsAndBackground; // this will be for the reels, so that the stat boost recap can appear
+
     private void OnEnable(){
         ResetSlotMachineUI();
     }
@@ -35,12 +42,22 @@ public class SlotMachinceManager : MonoBehaviour
         if (reel1Image != null) reel1Image.sprite = null;
         if (reel2Image != null) reel2Image.sprite = null;
         if (reel3Image != null) reel3Image.sprite = null;
+
+        rewardsEarnedThisSpin.Clear();
+        if(recapText != null) recapText.gameObject.SetActive(false);
+    }
+
+    public void LogEarnedReward(SlotReward reward){
+        string recap_text = "       ITEM: " + reward.rewardName + " (+" + reward.valuePerSpin + " " + reward.statToModify + ")";
+        rewardsEarnedThisSpin.Add(recap_text);
     }
 
     public void PushButton(){
         if(pushButton != null){
             pushButton.interactable = false;
         }
+
+        rewardsEarnedThisSpin.Clear();
 
         slotMachineBack.SpinSlotMachine(out SlotReward r1, out SlotReward r2, out SlotReward r3);
 
@@ -69,15 +86,46 @@ public class SlotMachinceManager : MonoBehaviour
         if(nextWaveButton != null) nextWaveButton.gameObject.SetActive(true); //reveals the button
     }
 
-    public void OnNextWaveButtonClicked(){
-        Time.timeScale = 1f;
-
-        if(enemyManager != null){
-            enemyManager.StartNewWave();
-        }
-
-        pushButton.interactable = false;
-
-        slotMachinePanel.SetActive(false);
+    public void OnNextWaveButtonClicked()
+    {
+        StartCoroutine(WaveStartCountdownRoutine());
     }
+
+
+private IEnumerator WaveStartCountdownRoutine()
+{
+    if (slotReelsAndBackground != null) 
+    {
+        slotReelsAndBackground.SetActive(false);
+    }
+
+    if (recapText != null && rewardsEarnedThisSpin.Count > 0)
+    {
+        recapText.gameObject.SetActive(true);
+
+        string fullMessage = "    STAT BOOST RECAP    \n\n" + string.Join("\n", rewardsEarnedThisSpin);
+        recapText.text = fullMessage;
+    }
+
+    yield return new WaitForSecondsRealtime(2.5f);
+
+    if (recapText != null) 
+    {
+        recapText.gameObject.SetActive(false);
+    }
+
+    Time.timeScale = 1f;
+
+    PlayerHealth playerHealth = FindAnyObjectByType<PlayerHealth>();
+    if (playerHealth != null) 
+    {
+        playerHealth.ResetHealthToMax();
+    }
+
+    if (enemyManager != null) 
+    {
+        enemyManager.StartNewWave();
+    }
+    gameObject.SetActive(false);
+}
 }
