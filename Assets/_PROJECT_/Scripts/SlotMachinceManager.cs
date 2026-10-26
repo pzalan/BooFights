@@ -26,15 +26,27 @@ public class SlotMachinceManager : MonoBehaviour
     private List<string> rewardsEarnedThisSpin = new List<string>();
 
     [SerializeField] private GameObject slotReelsAndBackground; // this will be for the reels, so that the stat boost recap can appear
+    [SerializeField] private TextMeshProUGUI statBoostOdds;
 
     private void OnEnable(){
         ResetSlotMachineUI();
+
+        if(statBoostOdds != null){
+            statBoostOdds.gameObject.SetActive(true);
+
+            var odds =slotMachineBack.GetOdds();
+
+            string statBoost_odds = $"     Odds:\n Jackpot: {odds.jackpot:0}%\n 2 Stat Boosts: {odds.pair:0}%\n 1 Stat Boost: {odds.consolation:0}%";
+
+            statBoostOdds.text = statBoost_odds;
+        }
     }
 
     private void ResetSlotMachineUI(){
         if(pushButton != null){
             pushButton.interactable = true;
         }
+
         if(nextWaveButton != null){
             nextWaveButton.gameObject.SetActive(false);
         }
@@ -97,6 +109,10 @@ private IEnumerator WaveStartCountdownRoutine()
     if (slotReelsAndBackground != null) 
     {
         slotReelsAndBackground.SetActive(false);
+    }
+
+    if(statBoostOdds != null){
+        statBoostOdds.gameObject.SetActive(false);
     }
 
     if (recapText != null && rewardsEarnedThisSpin.Count > 0)
