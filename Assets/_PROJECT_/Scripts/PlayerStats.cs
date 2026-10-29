@@ -42,6 +42,6 @@ public class PlayerStats : MonoBehaviour
                 Debug.Log("Stat named, doesn't exist");
                 break;
         }
-        Debug.Log($"Stat boosted, stats are Health: {MaxHealth}, Speed: {MovementSpeed}, FireRate: {FireRate}, Damage: {Damage}.");
+        Debug.Log($"Stat boosted, stats are Health: {MaxHealth}, Speed: {MovementSpeed}, FireRate: {FireRate}, Damage: {Damage}, Ammo: {MaxAmmo}.");
     }
 }

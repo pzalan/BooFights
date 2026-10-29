@@ -27,32 +27,33 @@ public static class ProjectFolderSetup
             string newMonobehaviourTemplatePath = Path.Combine(templateFolderFullPath, "1-Scripting__Haungs MonoBehaviour Script-NewMonoBehaviourScript.cs.txt");
             if (!File.Exists(newMonobehaviourTemplatePath))
             {
+                // We use string replacement here to hide the "#" symbol from the compiler at build time
                 string content =
 @"using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class #SCRIPTNAME# : MonoBehaviour
+public class {SCRIPTNAME} : MonoBehaviour
 {
     // Fields
-    #NOTRIM#
+    {NOTRIM}
     // Properties
-    #NOTRIM#
+    {NOTRIM}
     // Events / Delegates
-    #NOTRIM#
+    {NOTRIM}
     // Monobehaviour Methods (Awake, Start, Update, ...)
-    #NOTRIM#
+    {NOTRIM}
     void Update()
     {
-        #NOTRIM#
+        {NOTRIM}
     }
-    #NOTRIM#
+    {NOTRIM}
     // Public Methods
-    #NOTRIM#
+    {NOTRIM}
     // Private Methods
-    #NOTRIM#
+    {NOTRIM}
 }
-";
+".Replace("{SCRIPTNAME}", "#SCRIPTNAME#").Replace("{NOTRIM}", "#NOTRIM#");
 
                 File.WriteAllText(newMonobehaviourTemplatePath, content);
             }

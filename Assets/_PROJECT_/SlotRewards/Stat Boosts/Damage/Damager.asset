@@ -15,4 +15,4 @@ MonoBehaviour:
   rewardName: Damager
   icon: {fileID: 370836429328893637, guid: 60975c17f1e9b43a0b99f3a6f6e74fbf, type: 3}
   statToModify: Damage
-  valuePerSpin: 2
+  valuePerSpin: 1

@@ -23,22 +23,18 @@ public class SlotMachine : MonoBehaviour
     public void SpinSlotMachine(out SlotReward reel1, out SlotReward reel2, out SlotReward reel3){
         totalSpins++;
 
-        float currentJackpotChance = baseJackpotChance + (spinsSinceLastJackpot * luckIncreasePerSpin); // pity system
-        currentJackpotChance = Mathf.Clamp(currentJackpotChance, 0f, 90f); // capping it so it doesn't give it to player right away
-
-        float remainingPercentage = 100f - currentJackpotChance; // Distribute the reamining percentage to the Pair and Consolation Chance
-        float currentPairChance = remainingPercentage * (25f / 95f);
+        var odds = GetOdds();
 
         float roll = Random.Range(0f, 100f);
 
-        if(roll < currentJackpotChance){
+        if(roll < odds.jackpot){
 
             spinsSinceLastJackpot = 0; // reset the luck, and give the Item to player 
             SlotReward prize = GetRandomFromPool(itemPool);
 
             reel1 = reel2 = reel3 = prize; //the slot machine will show same item
             GiveReward(prize);
-        }else if(roll < (currentPairChance + currentJackpotChance)){
+        }else if(roll < (odds.pair + odds.jackpot)){
 
             spinsSinceLastJackpot++; // if they get 2 to match then wull receive 2 boosts
             SlotReward stat1 = GetRandomFromPool(statBoostPool);
@@ -83,6 +79,23 @@ public class SlotMachine : MonoBehaviour
         if(reward == null) return;
 
         playerStats.AddFlatBonus(reward.statToModify, reward.valuePerSpin);
+
+        SlotMachinceManager managerUI = FindAnyObjectByType<SlotMachinceManager>();
+        if(managerUI != null){
+            managerUI.LogEarnedReward(reward);
+        }
         Debug.Log($" Stats rewarded: {reward.rewardName} Value: {reward.valuePerSpin} to {reward.statToModify}");
     }
+
+    public (float jackpot, float pair, float consolation) GetOdds(){
+        float currentJackpotChance = baseJackpotChance + (spinsSinceLastJackpot * luckIncreasePerSpin); // pity system
+        currentJackpotChance = Mathf.Clamp(currentJackpotChance, 0f, 90f); // capping it so it doesn't give it to player right away
+
+        float remainingPercentage = 100f - currentJackpotChance; // Distribute the reamining percentage to the Pair and Consolation Chance
+        float currentPairChance = remainingPercentage * (25f / 95f);
+        float currentConsolationChance = 100f - (currentJackpotChance + currentPairChance);
+
+        return(Mathf.Round(currentJackpotChance), Mathf.Round(currentPairChance), Mathf.Round(currentConsolationChance));
+    }
+
 }
