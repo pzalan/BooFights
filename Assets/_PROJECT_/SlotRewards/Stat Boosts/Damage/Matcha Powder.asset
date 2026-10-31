@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Matcha Powder
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Matcha Powder
-  icon: {fileID: 0}
+  icon: {fileID: -9039989586405933660, guid: bf424888c64204be3aa021fbde42cd20, type: 3}
   statToModify: Damage
   valuePerSpin: 0.5

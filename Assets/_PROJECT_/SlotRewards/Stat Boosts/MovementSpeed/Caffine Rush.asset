@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Caffine Rush
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Caffeine Rush
-  icon: {fileID: 0}
+  icon: {fileID: 5076721938797457812, guid: de829017baaff4cd49151f0beaab39cc, type: 3}
   statToModify: MovementSpeed
   valuePerSpin: 0.5

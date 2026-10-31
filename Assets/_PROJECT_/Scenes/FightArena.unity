@@ -766,9 +766,18 @@ MonoBehaviour:
   reel2Image: {fileID: 644006194}
   reel3Image: {fileID: 1391672840}
   slotFlickeringPool:
-  - {fileID: 8848993070067138329, guid: 30ff119f61d7c41a5a55444e58761506, type: 3}
-  - {fileID: 370836429328893637, guid: 60975c17f1e9b43a0b99f3a6f6e74fbf, type: 3}
-  - {fileID: -205270267638800340, guid: f2b9fafb0b0574259ae52b4d0eeb9fc0, type: 3}
+  - {fileID: 5076721938797457812, guid: de829017baaff4cd49151f0beaab39cc, type: 3}
+  - {fileID: -9025527379675446883, guid: ddd5f1292168d48f195e7bb31e2f89c8, type: 3}
+  - {fileID: -4835366840279225559, guid: e13fa1db0e5454647b47b6f8e3acc366, type: 3}
+  - {fileID: 8802877061610430561, guid: e33b7c25f218c4374ad3a842b92606ee, type: 3}
+  - {fileID: -5816070994716421419, guid: f08ef49e7d6d34f749e445256ac15a89, type: 3}
+  - {fileID: 3392285262420020597, guid: 15456b9fc267e44a6bccf87b07e27c20, type: 3}
+  - {fileID: -1551787936310795195, guid: 3f41b23aa57c64acfb869701f59c67b1, type: 3}
+  - {fileID: -9039989586405933660, guid: bf424888c64204be3aa021fbde42cd20, type: 3}
+  - {fileID: -3277586891515224957, guid: 9328cc8b05cbc47be9a78637fa65e2e5, type: 3}
+  - {fileID: 9105837432832121824, guid: 2a250bcb86e4f416889e303a33a7b60f, type: 3}
+  - {fileID: -9049255574714713402, guid: 19c887db0b7804abc8f52e88eb386d13, type: 3}
+  - {fileID: 6537233852629728881, guid: 7d544f4921cee413f885af3656ce3bf0, type: 3}
   spinDuration: 1.5
   slotMachineBack: {fileID: 1003300600}
   enemyManager: {fileID: 1003300598}
@@ -1907,6 +1916,7 @@ RectTransform:
   - {fileID: 1028820966}
   - {fileID: 1185327900}
   - {fileID: 470183475}
+  - {fileID: 1151465454}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2027,6 +2037,8 @@ GameObject:
   - component: {fileID: 1003300599}
   - component: {fileID: 1003300598}
   - component: {fileID: 1003300600}
+  - component: {fileID: 1003300601}
+  - component: {fileID: 1003300602}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -2110,6 +2122,33 @@ MonoBehaviour:
   basePairChance: 25
   baseConsolationChance: 70
   luckIncreasePerSpin: 1.5
+--- !u!114 &1003300601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1003300597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9fcfd835f22741e0a57158f76375d03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  inventoryBox: {fileID: 1617701254732758997, guid: 60ae1bd08e12a45a0b647489cc557f23, type: 3}
+  inventoryContainer: {fileID: 1151465454}
+--- !u!114 &1003300602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1003300597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d9320c9065e74cbaa329191e1cc779f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
+  ownedItems: []
 --- !u!1 &1028820965
 GameObject:
   m_ObjectHideFlags: 0
@@ -2144,7 +2183,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -44, y: 66}
+  m_AnchoredPosition: {x: -71, y: 66}
   m_SizeDelta: {x: 228.3885, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1028820967
@@ -2278,6 +2317,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 915118858}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1151465453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1151465454}
+  - component: {fileID: 1151465455}
+  m_Layer: 5
+  m_Name: InventoryPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1151465454
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151465453}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 792308026}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -197.69, y: 195}
+  m_SizeDelta: {x: 25, y: 25}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1151465455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151465453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 15
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1185327899
 GameObject:
   m_ObjectHideFlags: 0

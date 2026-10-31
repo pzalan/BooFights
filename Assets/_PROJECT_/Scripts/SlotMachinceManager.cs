@@ -47,6 +47,9 @@ public class SlotMachinceManager : MonoBehaviour
             pushButton.interactable = true;
         }
 
+        if(slotReelsAndBackground != null){
+        slotReelsAndBackground.SetActive(true);}
+
         if(nextWaveButton != null){
             nextWaveButton.gameObject.SetActive(false);
         }
@@ -113,6 +116,10 @@ private IEnumerator WaveStartCountdownRoutine()
 
     if(statBoostOdds != null){
         statBoostOdds.gameObject.SetActive(false);
+    }
+
+    if(nextWaveButton != null){
+        nextWaveButton.gameObject.SetActive(false);
     }
 
     if (recapText != null && rewardsEarnedThisSpin.Count > 0)

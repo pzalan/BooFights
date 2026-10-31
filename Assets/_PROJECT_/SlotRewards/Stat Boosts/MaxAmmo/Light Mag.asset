@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Light Mag
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Light Mag
-  icon: {fileID: 0}
+  icon: {fileID: -1551787936310795195, guid: 3f41b23aa57c64acfb869701f59c67b1, type: 3}
   statToModify: MaxAmmo
   valuePerSpin: 5

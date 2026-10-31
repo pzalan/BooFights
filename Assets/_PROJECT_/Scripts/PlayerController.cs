@@ -48,6 +48,9 @@ public class PlayerController : MonoBehaviour
         _dashAction = InputSystem.actions.FindAction("Dash");
         _attackAction = InputSystem.actions.FindAction("Attack");
         _reloadAction = InputSystem.actions.FindAction("Reload");
+
+        _currentAmmo = _stats.MaxAmmo;
+        UpdateAmmo();
     }
 
     private void OnEnable(){

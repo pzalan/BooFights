@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Gumie Vitamin
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Gumie Vitamin
-  icon: {fileID: 0}
+  icon: {fileID: -5816070994716421419, guid: f08ef49e7d6d34f749e445256ac15a89, type: 3}
   statToModify: MaxHealth
   valuePerSpin: 1

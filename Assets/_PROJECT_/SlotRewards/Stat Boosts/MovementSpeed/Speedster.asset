@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Speedster
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Speedster
-  icon: {fileID: 0}
+  icon: {fileID: -9049255574714713402, guid: 19c887db0b7804abc8f52e88eb386d13, type: 3}
   statToModify: MovementSpeed
   valuePerSpin: 1
