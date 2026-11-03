@@ -80,6 +80,14 @@ public class SlotMachine : MonoBehaviour
 
         playerStats.AddFlatBonus(reward.statToModify, reward.valuePerSpin);
 
+        if (InventoryManager.instance != null)
+        {
+            InventoryManager.instance.AddReward(reward);
+        }else
+        {
+            Debug.LogError("SlotMachine: Could not find InventoryManager instance!");
+        }
+
         SlotMachinceManager managerUI = FindAnyObjectByType<SlotMachinceManager>();
         if(managerUI != null){
             managerUI.LogEarnedReward(reward);

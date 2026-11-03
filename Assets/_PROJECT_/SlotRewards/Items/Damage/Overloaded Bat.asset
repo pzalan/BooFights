@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Overloaded Bat
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Overload Bat
-  icon: {fileID: 0}
+  icon: {fileID: -3277586891515224957, guid: 9328cc8b05cbc47be9a78637fa65e2e5, type: 3}
   statToModify: Damage
   valuePerSpin: 5

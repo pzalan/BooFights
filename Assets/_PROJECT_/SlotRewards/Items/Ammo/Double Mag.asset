@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Double Mag
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Double Mag
-  icon: {fileID: 8848993070067138329, guid: 30ff119f61d7c41a5a55444e58761506, type: 3}
+  icon: {fileID: -4835366840279225559, guid: e13fa1db0e5454647b47b6f8e3acc366, type: 3}
   statToModify: MaxAmmo
   valuePerSpin: 30

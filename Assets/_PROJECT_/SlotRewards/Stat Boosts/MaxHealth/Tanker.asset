@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Tanker
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Tanker
-  icon: {fileID: -205270267638800340, guid: f2b9fafb0b0574259ae52b4d0eeb9fc0, type: 3}
+  icon: {fileID: 6537233852629728881, guid: 7d544f4921cee413f885af3656ce3bf0, type: 3}
   statToModify: MaxHealth
   valuePerSpin: 2

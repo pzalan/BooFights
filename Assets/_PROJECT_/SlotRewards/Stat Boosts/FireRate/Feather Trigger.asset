@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Feather Trigger
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Feather Trigger
-  icon: {fileID: 0}
+  icon: {fileID: 8802877061610430561, guid: e33b7c25f218c4374ad3a842b92606ee, type: 3}
   statToModify: FireRate
   valuePerSpin: 0.02

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Hyper Glock
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: 'Hyper Glock '
-  icon: {fileID: 0}
+  icon: {fileID: 3392285262420020597, guid: 15456b9fc267e44a6bccf87b07e27c20, type: 3}
   statToModify: FireRate
   valuePerSpin: 0.08

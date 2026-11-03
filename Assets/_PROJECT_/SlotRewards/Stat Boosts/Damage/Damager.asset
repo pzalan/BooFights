@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Damager
   m_EditorClassIdentifier: Assembly-CSharp::SlotReward
   rewardName: Damager
-  icon: {fileID: 370836429328893637, guid: 60975c17f1e9b43a0b99f3a6f6e74fbf, type: 3}
+  icon: {fileID: -9025527379675446883, guid: ddd5f1292168d48f195e7bb31e2f89c8, type: 3}
   statToModify: Damage
   valuePerSpin: 1
