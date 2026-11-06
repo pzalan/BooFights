@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -16,7 +17,13 @@ public class InventoryManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }else{
             Destroy(gameObject);
+            return;
         }
+    }
+
+    public void ResetInventory(){ // this will be for when the player dies and restarts 
+        ownedItems.Clear();
+        OnInventoryChange?.Invoke();
     }
    
    public void AddReward(SlotReward reward){

@@ -38,7 +38,18 @@ public class UIManager : MonoBehaviour
         }
     }
     public void PlayGame(){
+        if(InventoryManager.instance != null){
+            InventoryManager.instance.ResetInventory(); 
+        }
         SceneManager.LoadScene("FightArena");
+    }
+
+    public void RestartGame(){
+        Time.timeScale = 1f;
+        if(InventoryManager.instance != null){
+            InventoryManager.instance.ResetInventory();
+        }
+        SceneManager.LoadScene("Start");
     }
 
     public void Quit(){

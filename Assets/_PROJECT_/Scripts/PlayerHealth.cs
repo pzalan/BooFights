@@ -1,12 +1,14 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {   
     private PlayerStats _stats;
     private float _currentPlayerHealth;
+    [SerializeField] private GameObject _deathPanel;
 
     [SerializeField] private HealthBar _healthBar;
 
@@ -40,6 +42,7 @@ public class PlayerHealth : MonoBehaviour
 
         if(_currentPlayerHealth <= 0){
             Debug.Log("Player has died");
+            Die();
         }
     }
 
@@ -53,4 +56,9 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Player health fully restored for new wave: " + _currentPlayerHealth);
     }
     
+    private void Die(){
+        Time.timeScale = 0f;
+        if(_deathPanel != null){
+            _deathPanel.SetActive(true);}
+    }
 }

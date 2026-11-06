@@ -6,7 +6,7 @@ using TMPro;
 
 public class EnemyManager : MonoBehaviour
 {
-    [SerializeField] private GameObject _enemyPrefab; 
+    [SerializeField] private List<GameObject> _enemyPrefab; 
     [SerializeField] private Transform _playerTransform; 
     [SerializeField] private Transform[] _spawnPoints;
 
@@ -86,12 +86,14 @@ public class EnemyManager : MonoBehaviour
     }
 
     void SpawnEnemy(){
-        if(_spawnPoints.Length == 0) return;
+        if(_spawnPoints.Length == 0 || _enemyPrefab == null || _enemyPrefab.Count == 0) return;
 
         _enemyHasSpawnedThisWave = true;
 
         Transform randomSpawn = _spawnPoints[Random.Range(0, _spawnPoints.Length)]; // will choose a random spawn point 
-        GameObject newEnemy = Instantiate(_enemyPrefab, randomSpawn.position, Quaternion.identity);
+        GameObject randomEnemy = _enemyPrefab[Random.Range(0, _enemyPrefab.Count)]; // will get a random enemy 
+         
+        GameObject newEnemy = Instantiate(randomEnemy, randomSpawn.position, Quaternion.identity);
 
         if(newEnemy.TryGetComponent<Enemy>(out Enemy enemyScript)){ // will tell enemy who the player is 
             enemyScript.Initialize(_playerTransform, this);
