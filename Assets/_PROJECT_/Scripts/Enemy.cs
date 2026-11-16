@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private float _moveSpeed;
+    [SerializeField] private float _moveSpeed = 2.5f;
     [SerializeField] private float _maxHealth = 5f; //default enemy health
 
     [SerializeField] private float _healthScaleMultiplier = 1.2f;
 
     [SerializeField] private float _speedIncreasePerWave = 0.15f;
     [SerializeField] private float _maxPossibleSpeed = 4.5f;
+    [SerializeField] public float _damage = 1f;
 
 
     private Rigidbody2D _rigidBody;
@@ -19,11 +20,13 @@ public class Enemy : MonoBehaviour
     private float _currentHealth; 
     private EnemyManager _manager; 
 
+    [SerializeField] private GameObject _deathParticle; 
+
     void Start(){
         _rigidBody = GetComponent<Rigidbody2D>();
     }
 
-    public void Initialize(Transform playerTarget, EnemyManager managerRef){
+    public virtual void Initialize(Transform playerTarget, EnemyManager managerRef){
         _target = playerTarget;
         _manager = managerRef; 
 
@@ -63,6 +66,9 @@ public class Enemy : MonoBehaviour
     private void Die(){
         if(_manager != null){
             _manager.DestroyEnemy(gameObject); // will tell manager to remove from list 
+        }
+        if(_deathParticle != null){
+            Instantiate(_deathParticle, transform.position, Quaternion.identity);
         }
         Destroy(gameObject);
     }

@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 2523144546484294774}
   - component: {fileID: 8992848459286653213}
   - component: {fileID: 946031422679336423}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,3 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _moveSpeed: 2.5
   _maxHealth: 5
+  _healthScaleMultiplier: 1.2
+  _speedIncreasePerWave: 0.15
+  _maxPossibleSpeed: 4.5
+  _deathParticle: {fileID: 4407656007360467508, guid: 74f45380078df463a8d698584ff8fe34, type: 3}

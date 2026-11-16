@@ -28,7 +28,7 @@ public class PlayerHealth : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision){
         Enemy enemy = collision.gameObject.GetComponent<Enemy>();
         if(enemy){
-            TakeDamage(1f);
+            TakeDamage(enemy._damage);
         }
     }
     

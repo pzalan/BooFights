@@ -5,7 +5,9 @@ using UnityEngine;
 using TMPro;
 
 public class EnemyManager : MonoBehaviour
-{
+{   
+    [SerializeField] private List<GameObject> _tankPrefab;
+    [SerializeField] private List<GameObject> _brawlerPrefab;
     [SerializeField] private List<GameObject> _enemyPrefab; 
     [SerializeField] private Transform _playerTransform; 
     [SerializeField] private Transform[] _spawnPoints;
@@ -91,7 +93,22 @@ public class EnemyManager : MonoBehaviour
         _enemyHasSpawnedThisWave = true;
 
         Transform randomSpawn = _spawnPoints[Random.Range(0, _spawnPoints.Length)]; // will choose a random spawn point 
-        GameObject randomEnemy = _enemyPrefab[Random.Range(0, _enemyPrefab.Count)]; // will get a random enemy 
+
+        List<GameObject> all_enemyPrefabs = new List<GameObject>();
+
+        if(_enemyPrefab != null && _enemyPrefab.Count > 0){
+            all_enemyPrefabs.AddRange(_enemyPrefab);
+        }
+
+        if(_currentWave >= 10 && _tankPrefab != null && _tankPrefab.Count > 0){
+            all_enemyPrefabs.AddRange(_tankPrefab);
+        }
+
+        if(_currentWave >= 5 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){
+            all_enemyPrefabs.AddRange(_brawlerPrefab);
+        }
+
+        GameObject randomEnemy = all_enemyPrefabs[Random.Range(0, all_enemyPrefabs.Count)]; // will get a random enemy 
          
         GameObject newEnemy = Instantiate(randomEnemy, randomSpawn.position, Quaternion.identity);
 

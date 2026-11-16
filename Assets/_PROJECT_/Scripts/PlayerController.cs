@@ -13,7 +13,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _dashSpeed;
     [SerializeField] private float _dashDuration;
     [SerializeField] private float _dashCooldown = 1.5f;
+    [SerializeField] private Transform _dashParticleSpawn;
     private float _nextTimeDash = 0f;
+
+    [SerializeField] private GameObject _dashParticle;
 
     private Rigidbody2D _playerRigidbody;
     private bool _isDashing;
@@ -107,6 +110,12 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator Dash(){ // overrides normal movement for a bit then move in last input 
         _isDashing = true;
+
+        if(_dashParticle != null){
+            float angle = Mathf.Atan2(_dashDirection.y, _dashDirection.x) * Mathf.Rad2Deg - 90f;
+            Vector3 dashPartSpawn = _dashParticleSpawn.position;
+            Instantiate(_dashParticle,dashPartSpawn ,Quaternion.Euler(0f, 0f, angle));
+        }
 
         _playerRigidbody.linearVelocity = _dashDirection * _dashSpeed;
 

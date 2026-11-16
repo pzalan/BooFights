@@ -1708,6 +1708,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1646123712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &729531633
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 729531634}
+  m_Layer: 0
+  m_Name: DashParticleSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 7422848464349959988, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &729531634
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729531633}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.01, y: -0.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646123712}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &759605166
 GameObject:
   m_ObjectHideFlags: 0
@@ -2317,8 +2348,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62566a89e4da040daabca5dfe4551984, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
+  _tankPrefab:
+  - {fileID: 1657828262368585435, guid: 5b48ce89614824eb0b67a62546e694c2, type: 3}
+  _brawlerPrefab:
+  - {fileID: 5111510091979073085, guid: d03293feac8a7461681134ab0970a7dc, type: 3}
   _enemyPrefab:
   - {fileID: 973190449023712614, guid: ccbef5d199d6e4d0b84203100ca7ed61, type: 3}
+  - {fileID: 7023026754637051797, guid: a56084232639f4607a919748da49467c, type: 3}
   _playerTransform: {fileID: 1646123712}
   _spawnPoints:
   - {fileID: 967943015}
@@ -3614,6 +3650,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 715786392}
+  - {fileID: 729531634}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1646123713
@@ -3631,6 +3668,8 @@ MonoBehaviour:
   _dashSpeed: 20
   _dashDuration: 0.2
   _dashCooldown: 1.5
+  _dashParticleSpawn: {fileID: 729531634}
+  _dashParticle: {fileID: 2821935124855795445, guid: 1419028fa0fd94a87b6cbf967d015707, type: 3}
   _bulletPrefab: {fileID: 8340257008275374678, guid: b00adde77b6244533b039da7b7ba2b8d, type: 3}
   _shootPoint: {fileID: 715786392}
   _bulletVelo: 10

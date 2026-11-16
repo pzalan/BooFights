@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 243959221082976748}
   - component: {fileID: 4403059981052357687}
   - component: {fileID: -6641753738689612808}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FastEnemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -121,7 +121,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 6
+  m_Constraints: 4
 --- !u!114 &4403059981052357687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,6 +139,7 @@ MonoBehaviour:
   _healthScaleMultiplier: 1.2
   _speedIncreasePerWave: 0.2
   _maxPossibleSpeed: 6
+  _deathParticle: {fileID: 4407656007360467508, guid: 74f45380078df463a8d698584ff8fe34, type: 3}
 --- !u!60 &-6641753738689612808
 PolygonCollider2D:
   m_ObjectHideFlags: 0
