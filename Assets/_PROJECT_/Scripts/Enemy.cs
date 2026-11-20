@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private float _moveSpeed = 2.5f;
+    [SerializeField] protected float _moveSpeed = 2.5f;
     [SerializeField] private float _maxHealth = 5f; //default enemy health
 
     [SerializeField] private float _healthScaleMultiplier = 1.2f;
@@ -14,8 +14,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] public float _damage = 1f;
 
 
-    private Rigidbody2D _rigidBody;
-    private Transform _target; 
+    protected Rigidbody2D _rigidBody;
+    protected Transform _target; 
     private Vector2 _moveDirection;
     private float _currentHealth; 
     private EnemyManager _manager; 

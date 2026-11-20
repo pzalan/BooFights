@@ -2354,7 +2354,6 @@ MonoBehaviour:
   - {fileID: 5111510091979073085, guid: d03293feac8a7461681134ab0970a7dc, type: 3}
   _enemyPrefab:
   - {fileID: 973190449023712614, guid: ccbef5d199d6e4d0b84203100ca7ed61, type: 3}
-  - {fileID: 7023026754637051797, guid: a56084232639f4607a919748da49467c, type: 3}
   _playerTransform: {fileID: 1646123712}
   _spawnPoints:
   - {fileID: 967943015}

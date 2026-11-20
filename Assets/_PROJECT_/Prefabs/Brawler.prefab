@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 8864606174293333584}
   - component: {fileID: 3623387634836560840}
   - component: {fileID: 7597074554028392421}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Brawler
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -170,10 +170,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa9b9efdd4ef49edb08d206d7ccea27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BrawlerEnemy
-  _moveSpeed: 4
+  _moveSpeed: 5
   _maxHealth: 5
   _healthScaleMultiplier: 1.2
   _speedIncreasePerWave: 0.15
   _maxPossibleSpeed: 7
   _damage: 2
   _deathParticle: {fileID: 4407656007360467508, guid: 74f45380078df463a8d698584ff8fe34, type: 3}
+  _sightDistance: 6
+  _chargeDelay: 0.4
+  _chargeDuration: 0.8
+  _chargeSpeed: 8
+  _walkColor: {r: 1, g: 1, b: 1, a: 1}
+  _prepareColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  _chareColor: {r: 1, g: 0, b: 0, a: 1}

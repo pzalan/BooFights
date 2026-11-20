@@ -29,10 +29,11 @@ Transform:
   m_GameObject: {fileID: 1657828262368585435}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.6, y: 0.38545, z: 0}
+  m_LocalPosition: {x: 19.046175, y: 22.019789, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5162716282457949766}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5159076495233613163
@@ -156,7 +157,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -180,9 +181,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55b4672a1587c468593e6d579f6ebbd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TankEnemy
-  _moveSpeed: 2
-  _maxHealth: 25
+  _moveSpeed: 3
+  _maxHealth: 3
   _healthScaleMultiplier: 1.3
   _speedIncreasePerWave: 0.05
-  _maxPossibleSpeed: 3.5
+  _maxPossibleSpeed: 4
+  _damage: 1
   _deathParticle: {fileID: 4407656007360467508, guid: 74f45380078df463a8d698584ff8fe34, type: 3}
+  _sightRadius: 7
+  _fireCooldown: 1.5
+  _bulletPrefab: {fileID: 8340257008275374678, guid: f103bf6de1b7144539bff2e86b2c1e8e, type: 3}
+  _firePoint: {fileID: 5162716282457949766}
+  _bulletSpeed: 10
+--- !u!1 &3490000153555310897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5162716282457949766}
+  m_Layer: 6
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 4422084297763085224, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5162716282457949766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3490000153555310897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.394, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5276502367080022160}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

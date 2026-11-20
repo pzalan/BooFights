@@ -32,7 +32,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
     
-    private void TakeDamage(float damage){
+    public void TakeDamage(float damage){
         _currentPlayerHealth -= damage; 
         Debug.Log("Player got hit, health decreased by 1");
 
