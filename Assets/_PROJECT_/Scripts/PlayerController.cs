@@ -91,6 +91,10 @@ public class PlayerController : MonoBehaviour
 
         if(!_isReloading && _dashAction.WasPressedThisFrame() && Time.time >= _nextTimeDash){
             _nextTimeDash = Time.time + _dashCooldown;
+
+            if(AudioManager.instance != null){
+                AudioManager.instance.PlayDashSound();
+            }
             StartCoroutine(Dash());
         }
 
@@ -187,6 +191,10 @@ public class PlayerController : MonoBehaviour
         _currentAmmo--;
         UpdateAmmo();
 
+        if(AudioManager.instance != null){
+            AudioManager.instance.PlayShootSound();
+        }
+
         Quaternion bulletRotation = transform.rotation; // this will make sure where ever the mouse is pointing, will shoot
         Vector2 bulletDirection = transform.up;
 
@@ -208,6 +216,10 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator Reload(){
         _isReloading = true;
+
+        if(AudioManager.instance != null){
+            AudioManager.instance.PlayReloadSound();
+        }
 
         if(_animator != null){
             _animator.SetBool("IsReloading", _isReloading);

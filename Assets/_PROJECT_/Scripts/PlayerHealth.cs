@@ -46,6 +46,10 @@ public class PlayerHealth : MonoBehaviour
         if(_currentPlayerHealth <= 0){
             Debug.Log("Player has died");
             Die();
+        }else{
+            if(AudioManager.instance != null){
+                AudioManager.instance.PlayHurtSound();
+            }
         }
     }
 
@@ -63,7 +67,11 @@ public class PlayerHealth : MonoBehaviour
         if(_animator != null){
             _animator.SetBool("IsDeath", true);
         }
-        
+
+        if(AudioManager.instance != null){
+            AudioManager.instance.PlayDeathClip();
+        }
+
         Time.timeScale = 0f;
         if(_deathPanel != null){
             _deathPanel.SetActive(true);}
