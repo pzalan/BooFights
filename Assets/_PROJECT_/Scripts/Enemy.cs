@@ -21,9 +21,12 @@ public class Enemy : MonoBehaviour
     private EnemyManager _manager; 
 
     [SerializeField] private GameObject _deathParticle; 
+    protected Animator _animator;
+    private bool _isAttacking = false;
 
-    void Start(){
+    protected virtual void Start(){
         _rigidBody = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
     }
 
     public virtual void Initialize(Transform playerTarget, EnemyManager managerRef){
@@ -46,6 +49,11 @@ public class Enemy : MonoBehaviour
     {
         if(_target != null){
             _moveDirection = (_target.position - transform.position).normalized;
+
+            if(_animator != null){
+                bool moving = _moveDirection.sqrMagnitude > 0.01f && !_isAttacking;
+                _animator.SetBool("IsWalking", moving);
+            }
         }
     }
     
@@ -58,9 +66,40 @@ public class Enemy : MonoBehaviour
     public void EnemyTakeDamage(float damageAmount){
         _currentHealth -= damageAmount;
 
+        if(_animator != null){
+            _animator.SetTrigger("IsHit");
+        }
+
         if(_currentHealth <= 0){
             Die();
         }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision){
+        if(_isAttacking){
+            return;
+        }
+
+        PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
+        if(playerHealth != null){
+            StartCoroutine(QuickAttack(playerHealth));
+        }
+    }
+
+    private IEnumerator QuickAttack(PlayerHealth playerHealth){
+        _isAttacking = true;
+        if(_animator != null){
+            _animator.SetBool("IsAttacking", true);
+        }
+
+        playerHealth.TakeDamage(_damage);
+        yield return new WaitForSeconds(0.25f);
+
+        if(_animator != null){
+            _animator.SetBool("IsAttacking", false);
+        }
+
+        _isAttacking = false;
     }
 
     private void Die(){

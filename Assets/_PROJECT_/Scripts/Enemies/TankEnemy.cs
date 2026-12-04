@@ -12,6 +12,13 @@ public class TankEnemy : Enemy
 
     private float _nextFireTime = 0f;
 
+    private bool _isShooting = false;
+    [SerializeField] private Transform _aimPivot;
+
+    protected override void Start(){
+        base.Start();
+    }
+
     public override void Initialize(Transform playerTarget, EnemyManager managerRef){
         base.Initialize(playerTarget, managerRef);
         Debug.Log("Tank has spawned");
@@ -25,7 +32,10 @@ public class TankEnemy : Enemy
 
         if(distance > 0.01f){
             float angle = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg -90f;
-            transform.rotation = Quaternion.Euler(0f, 0f,angle);
+            if(_aimPivot != null){
+                _aimPivot.rotation = Quaternion.Euler(0f, 0f,angle);
+
+            }
         }
 
         if(distance <= _sightRadius){
@@ -61,7 +71,16 @@ public class TankEnemy : Enemy
             spawnPos = _firePoint.position;
         }
 
-        GameObject bullet = Instantiate(_bulletPrefab, spawnPos, transform.rotation);
+        Quaternion bulletRotation = transform.rotation;
+        if(_aimPivot != null){
+            bulletRotation = _aimPivot.rotation;
+        }
+
+        GameObject bullet = Instantiate(_bulletPrefab, spawnPos, bulletRotation);
+
+        if(_animator != null){
+            StartCoroutine(PlayShootAnimation());
+        }
 
         if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D bulletRb))
         {
@@ -74,6 +93,20 @@ public class TankEnemy : Enemy
         }
 
         Destroy(bullet, 5f);
+    }
+
+    private IEnumerator PlayShootAnimation(){
+        if(_isShooting){
+            yield break;
+        }
+
+        _isShooting = true;
+        _animator.SetBool("IsAttacking", true);
+
+        yield return new WaitForSeconds(0.25f);
+
+        _animator.SetBool("IsAttacking", false);
+        _isShooting = false;
     }
 
     private void OnDrawGizmosSelected()

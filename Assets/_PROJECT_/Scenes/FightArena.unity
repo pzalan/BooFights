@@ -2381,12 +2381,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   _tankPrefab:
-  - {fileID: 1657828262368585435, guid: 5b48ce89614824eb0b67a62546e694c2, type: 3}
+  - {fileID: 6203182952972347406, guid: d95ebc3e166da4d8bb6038ca767ac137, type: 3}
   _brawlerPrefab:
   - {fileID: 5111510091979073085, guid: d03293feac8a7461681134ab0970a7dc, type: 3}
   _enemyPrefab:
-  - {fileID: 973190449023712614, guid: ccbef5d199d6e4d0b84203100ca7ed61, type: 3}
-  - {fileID: 7023026754637051797, guid: a56084232639f4607a919748da49467c, type: 3}
+  - {fileID: 7350019369745907413, guid: 169f15c454a304faba5cf123fe44bc0f, type: 3}
+  - {fileID: 2382780037022469458, guid: e83cd3032ae694313abdefd4ace975dc, type: 3}
   _playerTransform: {fileID: 1646123712}
   _spawnPoints:
   - {fileID: 967943015}
