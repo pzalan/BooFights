@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -139,6 +139,7 @@ MonoBehaviour:
   _healthScaleMultiplier: 1.2
   _speedIncreasePerWave: 0.2
   _maxPossibleSpeed: 6
+  _damage: 1
   _deathParticle: {fileID: 4407656007360467508, guid: 74f45380078df463a8d698584ff8fe34, type: 3}
 --- !u!60 &-6641753738689612808
 PolygonCollider2D:

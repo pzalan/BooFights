@@ -12,8 +12,11 @@ public class PlayerHealth : MonoBehaviour
 
     [SerializeField] private HealthBar _healthBar;
 
+    private Animator _animator;
+
     private void Awake(){
         _stats = GetComponent<PlayerStats>();
+        _animator = GetComponent<Animator>();
     }
 
     private void Start(){
@@ -57,6 +60,10 @@ public class PlayerHealth : MonoBehaviour
     }
     
     private void Die(){
+        if(_animator != null){
+            _animator.SetBool("IsDeath", true);
+        }
+        
         Time.timeScale = 0f;
         if(_deathPanel != null){
             _deathPanel.SetActive(true);}

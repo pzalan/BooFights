@@ -100,11 +100,11 @@ public class EnemyManager : MonoBehaviour
             all_enemyPrefabs.AddRange(_enemyPrefab);
         }
 
-        if(_currentWave >= 1 && _tankPrefab != null && _tankPrefab.Count > 0){
+        if(_currentWave >= 10 && _tankPrefab != null && _tankPrefab.Count > 0){
             all_enemyPrefabs.AddRange(_tankPrefab);
         }
 
-        if(_currentWave >= 1 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){
+        if(_currentWave >= 5 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){
             all_enemyPrefabs.AddRange(_brawlerPrefab);
         }
 
