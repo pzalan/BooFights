@@ -109,6 +109,7 @@ public class Enemy : MonoBehaviour
         if(_deathParticle != null){
             Instantiate(_deathParticle, transform.position, Quaternion.identity);
         }
+        AudioManager.instance.PlayEnemyDeathSound();
         Destroy(gameObject);
     }
     

@@ -15,6 +15,7 @@ public class BossEnemy : Enemy
     [SerializeField] private float _fireCooldown = 1.5f;
     [SerializeField] private GameObject  _bulletPrefab;
     [SerializeField] private Transform _firePoint;
+    [SerializeField] private Transform _aimPivot;
     [SerializeField] private float _bulletSpeed = 10f;
 
     [SerializeField] private float _tankPhaseDuration = 6f;
@@ -29,6 +30,7 @@ public class BossEnemy : Enemy
     private float _phaseTimer; 
     private float _nextFireTime;
     private float _chargeTimer;
+    private bool _isShooting = false;
     
     private Vector2 _dashDirection;
 
@@ -39,6 +41,9 @@ public class BossEnemy : Enemy
         _phaseTimer = 0f;
         _nextFireTime = 0f;
 
+        if (_animator != null){
+        _animator.SetBool("IsDashing", false);}
+
         Debug.Log("Boss has spawned");
     }
 
@@ -46,9 +51,13 @@ public class BossEnemy : Enemy
         if(_target == null) return;
 
         Vector2 toPlayer = _target.position - transform.position;
+        float distance = toPlayer.magnitude;
 
-        float angle = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg - 90f;
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        if (distance > 0.01f && _currentState != BossState.Charging){
+            float angle = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg - 90f;
+            if (_aimPivot != null){
+            _aimPivot.rotation = Quaternion.Euler(0f, 0f, angle);}
+    }
 
         switch(_currentState){
             case BossState.Tank:
@@ -121,6 +130,9 @@ public class BossEnemy : Enemy
 
         _currentState = BossState.Charging;
         _chargeTimer = 0f;
+
+        if (_animator != null){
+        _animator.SetBool("IsDashing", true);}
         Debug.Log("Boss Charging");
     }
 
@@ -129,6 +141,9 @@ public class BossEnemy : Enemy
         _phaseTimer = 0f;
 
         _rigidBody.linearVelocity = Vector2.zero;
+
+        if (_animator != null){
+        _animator.SetBool("IsDashing", false);}
 
         Debug.Log("Boss returning to tank phase");
     }
@@ -142,7 +157,15 @@ public class BossEnemy : Enemy
             spawnPos = _firePoint.position;
         }
 
-        GameObject bullet = Instantiate(_bulletPrefab, spawnPos, transform.rotation);
+        Quaternion bulletRotation = transform.rotation;
+        if (_aimPivot != null){
+        bulletRotation = _aimPivot.rotation;}
+
+        GameObject bullet = Instantiate(_bulletPrefab, spawnPos, bulletRotation);
+
+        if(_animator != null){
+            StartCoroutine(PlayShootAnimation());
+        }
 
         if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D bulletRb))
         {
@@ -155,6 +178,20 @@ public class BossEnemy : Enemy
         }
 
         Destroy(bullet, 5f);
+    }
+
+    private IEnumerator PlayShootAnimation(){
+        if(_isShooting){
+            yield break;
+        }
+
+        _isShooting = true;
+        _animator.SetBool("IsAttacking", true);
+
+        yield return new WaitForSeconds(0.25f);
+
+        _animator.SetBool("IsAttacking", false);
+        _isShooting = false;
     }
 
     private void OnDrawGizmosSelected()

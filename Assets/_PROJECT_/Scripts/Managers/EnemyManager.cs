@@ -9,6 +9,9 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private List<GameObject> _tankPrefab;
     [SerializeField] private List<GameObject> _brawlerPrefab;
     [SerializeField] private List<GameObject> _enemyPrefab; 
+    [SerializeField] private GameObject _bossEnemyPrefab;
+    [SerializeField] private Transform _bossSpawnPoint;
+
     [SerializeField] private Transform _playerTransform; 
     [SerializeField] private Transform[] _spawnPoints;
 
@@ -18,7 +21,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private float _difficultyMultipler = 1.4f; //Increase count by 40% each wave 
     [SerializeField] private int _maxEnemiesOnScreen = 50; // this will limit how many enemies will be on screen so it won't lag
 
-    private int _currentWave = 1;
+    private int _currentWave = 16;
     public int CurrentWave => _currentWave;
     
     private int _enemiesRemaining;
@@ -63,8 +66,12 @@ public class EnemyManager : MonoBehaviour
         _isWaveActive = true;
         _enemyHasSpawnedThisWave = false;
 
-        // formula for the difficulty increase : base * (multipler to the power of current wave)
-        _enemiesRemaining = Mathf.RoundToInt(_baseEnemyCount * Mathf.Pow(_difficultyMultipler, _currentWave));
+        if(_currentWave == 16){
+            _enemiesRemaining = 1;
+        }else{
+            // formula for the difficulty increase : base * (multipler to the power of current wave)
+            _enemiesRemaining = Mathf.RoundToInt(_baseEnemyCount * Mathf.Pow(_difficultyMultipler, _currentWave));
+        }
 
         _currentSpawnRate = Mathf.Max(0.2f, _baseSpawnRate / Mathf.Log(_currentWave + 1, 2)); // make enemies spawn faster and faster as waves progress 
         _spawnTimer = 0f;
@@ -92,25 +99,30 @@ public class EnemyManager : MonoBehaviour
 
         _enemyHasSpawnedThisWave = true;
 
-        Transform randomSpawn = _spawnPoints[Random.Range(0, _spawnPoints.Length)]; // will choose a random spawn point 
+        Transform chosenSpawn = _spawnPoints[Random.Range(0, _spawnPoints.Length)];
+        GameObject enemyToSpawn = null;
 
-        List<GameObject> all_enemyPrefabs = new List<GameObject>();
+        if(_currentWave == 16 && _bossEnemyPrefab != null){
+            enemyToSpawn = _bossEnemyPrefab;
 
-        if(_enemyPrefab != null && _enemyPrefab.Count > 0){
-            all_enemyPrefabs.AddRange(_enemyPrefab);
+        if(_bossSpawnPoint != null){
+            chosenSpawn = _bossSpawnPoint;}
+        }else{
+            List<GameObject> all_enemyPrefabs = new List<GameObject>();
+
+            if(_enemyPrefab != null && _enemyPrefab.Count > 0){
+                all_enemyPrefabs.AddRange(_enemyPrefab);}
+
+            if(_currentWave >= 10 && _tankPrefab != null && _tankPrefab.Count > 0){
+                all_enemyPrefabs.AddRange(_tankPrefab);}
+
+            if(_currentWave >= 5 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){
+                all_enemyPrefabs.AddRange(_brawlerPrefab);}
+
+            enemyToSpawn = all_enemyPrefabs[Random.Range(0, all_enemyPrefabs.Count)];
         }
-
-        if(_currentWave >= 10 && _tankPrefab != null && _tankPrefab.Count > 0){
-            all_enemyPrefabs.AddRange(_tankPrefab);
-        }
-
-        if(_currentWave >= 5 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){
-            all_enemyPrefabs.AddRange(_brawlerPrefab);
-        }
-
-        GameObject randomEnemy = all_enemyPrefabs[Random.Range(0, all_enemyPrefabs.Count)]; // will get a random enemy 
          
-        GameObject newEnemy = Instantiate(randomEnemy, randomSpawn.position, Quaternion.identity);
+        GameObject newEnemy = Instantiate(enemyToSpawn, chosenSpawn.position, Quaternion.identity);
 
         if(newEnemy.TryGetComponent<Enemy>(out Enemy enemyScript)){ // will tell enemy who the player is 
             enemyScript.Initialize(_playerTransform, this);

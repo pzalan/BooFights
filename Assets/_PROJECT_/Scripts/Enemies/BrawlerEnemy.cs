@@ -20,6 +20,9 @@ public class BrawlerEnemy : Enemy
 
     public override void Initialize(Transform playerTarget, EnemyManager managerRef){
         base.Initialize(playerTarget, managerRef);
+
+        if (_animator != null){
+        _animator.SetBool("IsDashing", false);}
         Debug.Log("Brawler Enemy has spawned");
     }
 
@@ -78,11 +81,17 @@ public class BrawlerEnemy : Enemy
         _isWaiting = false; 
         _isCharging = true;
         _chargeTimer = 0f;
+
+        if (_animator != null){
+        _animator.SetBool("IsDashing", true);}
     }
 
     private void StopCharging(){
         _isCharging = false;
         _chargeTimer = 0f; 
+
+        if (_animator != null){
+        _animator.SetBool("IsDashing", false);}
     }
 
     private void OnCollisionEnter2D(Collision2D collision){

@@ -98,16 +98,13 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(Dash());
         }
 
-        if(_reloadAction.WasPressedThisFrame() && _currentAmmo < _stats.MaxAmmo){
+        if(!_isReloading && _reloadAction.WasPressedThisFrame() && _currentAmmo < _stats.MaxAmmo){
             StartCoroutine(Reload());
-            return;
-        }
+            return;}
 
-        if(_attackAction.IsPressed() && Time.time >= _nextFireTime){
+        if(!_isReloading && _attackAction.IsPressed() && Time.time >= _nextFireTime){
             Shoot();
-            _nextFireTime = Time.time + _stats.FireRate;
-
-        }
+            _nextFireTime = Time.time + _stats.FireRate;}
 
         if(_animator != null){
             Vector2 directionToUse = _facingDirection;
@@ -185,7 +182,6 @@ public class PlayerController : MonoBehaviour
     }
     public void Shoot(){
         if(_currentAmmo <= 0){
-            StartCoroutine(Reload());
             return;
         }
         _currentAmmo--;
@@ -215,6 +211,9 @@ public class PlayerController : MonoBehaviour
     }
 
     private IEnumerator Reload(){
+        if(_isReloading){
+            yield break;}
+
         _isReloading = true;
 
         if(AudioManager.instance != null){

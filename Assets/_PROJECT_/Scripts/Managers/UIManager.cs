@@ -41,10 +41,18 @@ public class UIManager : MonoBehaviour
         if(InventoryManager.instance != null){
             InventoryManager.instance.ResetInventory(); 
         }
+
+        if(AudioManager.instance != null){
+            AudioManager.instance.PlayBackgroundMusic();
+        }
         SceneManager.LoadScene("FightArena");
     }
 
     public void RestartGame(){
+        if(AudioManager.instance != null){
+            AudioManager.instance.StopDeathClip();
+        }
+
         Time.timeScale = 1f;
         if(InventoryManager.instance != null){
             InventoryManager.instance.ResetInventory();

@@ -11,10 +11,12 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip _shootSound;
     [SerializeField] private AudioClip _hurtSound;
     [SerializeField] private AudioClip _reloadSound;
-    [SerializeField] private AudioClip _deathClip;
+    [SerializeField] private AudioClip _SlotMachineSpinSound;
+    [SerializeField] private AudioClip _EnemyDeathClip;
 
-    [SerializeField] private AudioSource _sfxAudioSource;
+    [SerializeField] public AudioSource _sfxAudioSource;
     [SerializeField] private AudioSource _backgroundMusicAudioSource;
+    [SerializeField] private AudioSource _deathBackgrounMusicSource;
 
     float _startingVolume;
 
@@ -53,11 +55,36 @@ public class AudioManager : MonoBehaviour
         PlaySound(_reloadSound);
     }
 
+    public void PlayEnemyDeathSound(){
+        PlaySound(_EnemyDeathClip);
+    }
+
     public void PlayDeathClip(){
         if(_backgroundMusicAudioSource != null && _backgroundMusicAudioSource.isPlaying){
             _backgroundMusicAudioSource.Stop();
+            if(_deathBackgrounMusicSource != null && _deathBackgrounMusicSource.isPlaying == false && _backgroundMusicAudioSource.isPlaying == false){
+            _deathBackgrounMusicSource.Play();}
         }
-        PlaySound(_deathClip);
+    }
+
+    public void StopDeathClip(){
+        if(_deathBackgrounMusicSource != null && _deathBackgrounMusicSource.isPlaying){
+            _deathBackgrounMusicSource.Stop();
+        }
+    }
+
+    public void PlayBackgroundMusic(){
+        if(_deathBackgrounMusicSource != null && _deathBackgrounMusicSource.isPlaying){
+            _deathBackgrounMusicSource.Stop();
+        }
+
+        if(_backgroundMusicAudioSource != null && _backgroundMusicAudioSource.isPlaying == false){
+            _backgroundMusicAudioSource.Play();
+        }
+    }
+
+    public void PlaySlotMachineSpinClip(){
+        PlaySound(_SlotMachineSpinSound);
     }
 
     private void PlaySound(AudioClip clip){
