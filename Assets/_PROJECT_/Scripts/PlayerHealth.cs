@@ -1,17 +1,22 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {   
     private PlayerStats _stats;
     private float _currentPlayerHealth;
+    [SerializeField] private GameObject _deathPanel;
 
     [SerializeField] private HealthBar _healthBar;
 
+    private Animator _animator;
+
     private void Awake(){
         _stats = GetComponent<PlayerStats>();
+        _animator = GetComponent<Animator>();
     }
 
     private void Start(){
@@ -26,11 +31,11 @@ public class PlayerHealth : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision){
         Enemy enemy = collision.gameObject.GetComponent<Enemy>();
         if(enemy){
-            TakeDamage(1f);
+            TakeDamage(enemy._damage);
         }
     }
     
-    private void TakeDamage(float damage){
+    public void TakeDamage(float damage){
         _currentPlayerHealth -= damage; 
         Debug.Log("Player got hit, health decreased by 1");
 
@@ -40,6 +45,11 @@ public class PlayerHealth : MonoBehaviour
 
         if(_currentPlayerHealth <= 0){
             Debug.Log("Player has died");
+            Die();
+        }else{
+            if(AudioManager.instance != null){
+                AudioManager.instance.PlayHurtSound();
+            }
         }
     }
 
@@ -53,4 +63,17 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Player health fully restored for new wave: " + _currentPlayerHealth);
     }
     
+    private void Die(){
+        if(_animator != null){
+            _animator.SetBool("IsDeath", true);
+        }
+
+        if(AudioManager.instance != null){
+            AudioManager.instance.PlayDeathClip();
+        }
+
+        Time.timeScale = 0f;
+        if(_deathPanel != null){
+            _deathPanel.SetActive(true);}
+    }
 }

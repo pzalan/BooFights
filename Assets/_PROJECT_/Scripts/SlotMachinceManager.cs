@@ -36,7 +36,7 @@ public class SlotMachinceManager : MonoBehaviour
 
             var odds =slotMachineBack.GetOdds();
 
-            string statBoost_odds = $"     Odds:\n Jackpot: {odds.jackpot:0}%\n 2 Stat Boosts: {odds.pair:0}%\n 1 Stat Boost: {odds.consolation:0}%";
+            string statBoost_odds = $"     Odds:\n Jackpot: {odds.jackpot:0}%\n 2 Boosts: {odds.pair:0}%\n 1 Boost: {odds.consolation:0}%";
 
             statBoostOdds.text = statBoost_odds;
         }
@@ -63,7 +63,7 @@ public class SlotMachinceManager : MonoBehaviour
     }
 
     public void LogEarnedReward(SlotReward reward){
-        string recap_text = "       ITEM: " + reward.rewardName + " (+" + reward.valuePerSpin + " " + reward.statToModify + ")";
+        string recap_text = "   ITEM: " + reward.rewardName + " (+" + reward.valuePerSpin + " " + reward.statToModify + ")";
         rewardsEarnedThisSpin.Add(recap_text);
     }
 
@@ -75,6 +75,7 @@ public class SlotMachinceManager : MonoBehaviour
         rewardsEarnedThisSpin.Clear();
 
         slotMachineBack.SpinSlotMachine(out SlotReward r1, out SlotReward r2, out SlotReward r3);
+        AudioManager.instance.PlaySlotMachineSpinClip();
 
         StartCoroutine(AnimateReels(r1, r2, r3));
     }
@@ -126,7 +127,7 @@ private IEnumerator WaveStartCountdownRoutine()
     {
         recapText.gameObject.SetActive(true);
 
-        string fullMessage = "    STAT BOOST RECAP    \n\n" + string.Join("\n", rewardsEarnedThisSpin);
+        string fullMessage = "STAT BOOST RECAP    \n\n" + string.Join("\n", rewardsEarnedThisSpin);
         recapText.text = fullMessage;
     }
 
