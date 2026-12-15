@@ -21,7 +21,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private float _difficultyMultipler = 1.4f; //Increase count by 40% each wave 
     [SerializeField] private int _maxEnemiesOnScreen = 50; // this will limit how many enemies will be on screen so it won't lag
 
-    private int _currentWave = 16;
+    private int _currentWave = 1;
     public int CurrentWave => _currentWave;
     
     private int _enemiesRemaining;
