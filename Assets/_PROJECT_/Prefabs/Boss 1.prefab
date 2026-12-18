@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossEnemy
   _moveSpeed: 7
-  _maxHealth: 1
+  _maxHealth: 50
   _healthScaleMultiplier: 1.2
   _speedIncreasePerWave: 0.15
   _maxPossibleSpeed: 4.5

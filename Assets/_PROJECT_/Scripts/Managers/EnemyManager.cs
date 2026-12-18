@@ -27,7 +27,7 @@ public class EnemyManager : MonoBehaviour
     private int _winWave = 12; 
     private bool _hasWon = false;
 
-    private int _currentWave = 11;
+    private int _currentWave = 1;
     public int CurrentWave => _currentWave;
     
     private int _enemiesRemaining;
@@ -151,7 +151,7 @@ public class EnemyManager : MonoBehaviour
             if(_enemyPrefab != null && _enemyPrefab.Count > 0){
                 all_enemyPrefabs.AddRange(_enemyPrefab);}
 
-            if(_currentWave >= 10 && _tankPrefab != null && _tankPrefab.Count > 0){
+            if(_currentWave >= 9 && _tankPrefab != null && _tankPrefab.Count > 0){
                 all_enemyPrefabs.AddRange(_tankPrefab);}
 
             if(_currentWave >= 5 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){
