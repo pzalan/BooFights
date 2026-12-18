@@ -114,19 +114,19 @@ MonoBehaviour:
   _healthScaleMultiplier: 1.2
   _speedIncreasePerWave: 0.15
   _maxPossibleSpeed: 4.5
-  _damage: 3
+  _damage: 2
   _deathParticle: {fileID: 4407656007360467508, guid: 74f45380078df463a8d698584ff8fe34, type: 3}
   _sightRadius: 8.5
   _fireCooldown: 1.25
   _bulletPrefab: {fileID: 8340257008275374678, guid: f103bf6de1b7144539bff2e86b2c1e8e, type: 3}
   _firePoint: {fileID: 5293906923311859159}
   _aimPivot: {fileID: 7917637854952032162}
-  _bulletSpeed: 10
-  _tankPhaseDuration: 6
+  _bulletSpeed: 13
+  _tankPhaseDuration: 7
   _chargePhaseDuration: 5
   _chargeDelay: 0.4
   _chargeDuration: 0.8
-  _chargeSpeed: 10
+  _chargeSpeed: 15
 --- !u!60 &5159148549751607554
 PolygonCollider2D:
   m_ObjectHideFlags: 0

@@ -17,6 +17,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] public AudioSource _sfxAudioSource;
     [SerializeField] private AudioSource _backgroundMusicAudioSource;
     [SerializeField] private AudioSource _deathBackgrounMusicSource;
+    [SerializeField] private AudioSource _winGameMusicSource;
 
     float _startingVolume;
 
@@ -66,6 +67,21 @@ public class AudioManager : MonoBehaviour
             _deathBackgrounMusicSource.Play();}
         }
     }
+
+    public void PlayWinClip()
+{
+    if (_backgroundMusicAudioSource != null && _backgroundMusicAudioSource.isPlaying){
+        _backgroundMusicAudioSource.Stop();
+    }
+
+    if (_deathBackgrounMusicSource != null && _deathBackgrounMusicSource.isPlaying){
+        _deathBackgrounMusicSource.Stop();
+    }
+
+    if (_winGameMusicSource != null && _winGameMusicSource.isPlaying == false){
+        _winGameMusicSource.Play();
+    }
+}
 
     public void StopDeathClip(){
         if(_deathBackgrounMusicSource != null && _deathBackgrounMusicSource.isPlaying){

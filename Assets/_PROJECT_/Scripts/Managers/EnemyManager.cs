@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class EnemyManager : MonoBehaviour
 {   
@@ -21,7 +22,12 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private float _difficultyMultipler = 1.4f; //Increase count by 40% each wave 
     [SerializeField] private int _maxEnemiesOnScreen = 50; // this will limit how many enemies will be on screen so it won't lag
 
-    private int _currentWave = 16;
+    [SerializeField] private GameObject _winUIPanel;
+    //[SerializeField] private GameObject[] _panelsToDisable; // once it reaches to wave 12 will keep the other panels off 
+    private int _winWave = 12; 
+    private bool _hasWon = false;
+
+    private int _currentWave = 1;
     public int CurrentWave => _currentWave;
     
     private int _enemiesRemaining;
@@ -60,13 +66,17 @@ public class EnemyManager : MonoBehaviour
         else if( _enemyHasSpawnedThisWave && _enemiesRemaining == 0 && _enemiesAlive.Count == 0 ){
             EndCurrentWave();
         }
+
+        if(_hasWon){
+            return;
+        }
     }
 
     public void StartNewWave(){
         _isWaveActive = true;
         _enemyHasSpawnedThisWave = false;
 
-        if(_currentWave == 16){
+        if(_currentWave == 11){
             _enemiesRemaining = 1;
         }else{
             // formula for the difficulty increase : base * (multipler to the power of current wave)
@@ -81,8 +91,16 @@ public class EnemyManager : MonoBehaviour
     }
 
     void EndCurrentWave(){
+        if(_hasWon){
+            return;
+        }
         _isWaveActive = false; 
         _currentWave++;
+
+        if(_currentWave >= _winWave){
+            WinState();
+            return;
+        }
 
         Debug.Log("Wave Cleared! Triggering Slot Machine");
 
@@ -94,6 +112,26 @@ public class EnemyManager : MonoBehaviour
         }
     }
 
+    private void WinState(){
+        _hasWon = true;
+        _isWaveActive = false;
+
+        if(_slotMachineUIPanel != null){
+            _slotMachineUIPanel.SetActive(false);
+        }
+
+        if(_winUIPanel != null){
+            _winUIPanel.SetActive(true);
+        }
+
+        if(AudioManager.instance != null){
+            AudioManager.instance.PlayWinClip();
+        }
+
+        Time.timeScale = 0f;
+        UpdateWaveUI();
+    }
+
     void SpawnEnemy(){
         if(_spawnPoints.Length == 0 || _enemyPrefab == null || _enemyPrefab.Count == 0) return;
 
@@ -102,7 +140,7 @@ public class EnemyManager : MonoBehaviour
         Transform chosenSpawn = _spawnPoints[Random.Range(0, _spawnPoints.Length)];
         GameObject enemyToSpawn = null;
 
-        if(_currentWave == 16 && _bossEnemyPrefab != null){
+        if(_currentWave == 11 && _bossEnemyPrefab != null){
             enemyToSpawn = _bossEnemyPrefab;
 
         if(_bossSpawnPoint != null){
@@ -113,7 +151,7 @@ public class EnemyManager : MonoBehaviour
             if(_enemyPrefab != null && _enemyPrefab.Count > 0){
                 all_enemyPrefabs.AddRange(_enemyPrefab);}
 
-            if(_currentWave >= 10 && _tankPrefab != null && _tankPrefab.Count > 0){
+            if(_currentWave >= 9 && _tankPrefab != null && _tankPrefab.Count > 0){
                 all_enemyPrefabs.AddRange(_tankPrefab);}
 
             if(_currentWave >= 5 && _brawlerPrefab != null && _brawlerPrefab.Count > 0){

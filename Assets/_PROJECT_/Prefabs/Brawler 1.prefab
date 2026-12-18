@@ -182,7 +182,7 @@ MonoBehaviour:
   _chargeDelay: 0.4
   _chargeDuration: 0.8
   _chargeSpeed: 8
-  _walkColor: {r: 1, g: 1, b: 1, a: 1}
+  _walkColor: {r: 1, g: 0.9103774, b: 0.9103774, a: 1}
   _prepareColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   _chareColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!95 &907751830368297298
